@@ -9,10 +9,10 @@ print("GET /health ->", requests.get(URL + "/health").json())
 # 2. A customer with low usage and low seniority
 customer = {
     "age": 35,
-    "salaire": 2500,
-    "abonnement": "Standard",
-    "anciennete": 1,
-    "consommation": 10
+    "salary": 2500,
+    "subscription": "Standard",
+    "tenure": 1,
+    "usage": 10
 }
 
 r = requests.post(URL + "/predict", json=customer)
@@ -21,10 +21,10 @@ print("POST /predict (customer 1) ->", r.status_code, r.json())
 # 3. A loyal customer: high usage, high seniority
 customer2 = {
     "age": 50,
-    "salaire": 4000,
-    "abonnement": "Premium",
-    "anciennete": 10,
-    "consommation": 80
+    "salary": 4000,
+    "subscription": "Premium",
+    "tenure": 10,
+    "usage": 80
 }
 
 r = requests.post(URL + "/predict", json=customer2)
